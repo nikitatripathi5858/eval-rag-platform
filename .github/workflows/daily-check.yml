@@ -1,0 +1,20 @@
+name: Daily Evaluation & Repo Check
+
+on:
+  schedule:
+    # Runs daily at 9:00 PM IST (3:30 PM UTC)
+    - cron: '30 15 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify project structure
+        run: |
+          echo "Checking EvalRAG repository structure..."
+          ls -la
+          ls -la backend/app
